@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: evalops
+      POSTGRES_PASSWORD: local_evalops
+      POSTGRES_DB: evalops
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evalops"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    volumes:
+      - database:/var/lib/postgresql/data
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://evalops:local_evalops@db:5432/evalops
+    ports: ["127.0.0.1:8075:8075"]
+    volumes:
+      - artifacts:/app/runtime
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8075/api/health', timeout=3).close()"]
+      interval: 3s
+      timeout: 4s
+      retries: 30
+volumes:
+  database:
+  artifacts:

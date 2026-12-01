@@ -1,0 +1,68 @@
+name: Verify EvalOps
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        database: [sqlite, postgres]
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: evalops
+          POSTGRES_PASSWORD: ci_evalops
+          POSTGRES_DB: evalops
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U evalops"
+          --health-interval 3s
+          --health-timeout 2s
+          --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Test SQLite
+        if: matrix.database == 'sqlite'
+        run: python -m pytest -q
+      - name: Test PostgreSQL
+        if: matrix.database == 'postgres'
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://evalops:ci_evalops@localhost:5432/evalops
+        run: python -m pytest -q
+      - run: python -m evalops check
+      - run: python -m evalops export --output results/ci-demo.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-${{ matrix.database }}
+          path: results/ci-demo.json
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install -g pnpm@11.25.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm run build
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T app python -m evalops check
+      - run: curl --fail http://127.0.0.1:8075/api/dashboard
+      - if: always()
+        run: docker compose logs --tail=80
+      - if: always()
+        run: docker compose down

@@ -1,0 +1,8 @@
+.git
+.venv
+runtime
+web/node_modules
+web/dist
+results
+.pytest_cache
+__pycache__

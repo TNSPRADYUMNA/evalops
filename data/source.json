@@ -1,0 +1,7 @@
+{
+  "dataset": "uciml/red-wine-quality-cortez-et-al-2009",
+  "version": 2,
+  "csv_sha256": "d6a0d9bd24806944818795f22500c46cb6424cbff517aacda36595d3ed9b2daa",
+  "source": "https://www.kaggle.com/datasets/uciml/red-wine-quality-cortez-et-al-2009",
+  "license": "ODbL / DbCL, see NOTICE.md"
+}

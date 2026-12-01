@@ -1,0 +1,204 @@
+/* Readable primary content and task-critical labels at desktop and mobile sizes. */
+.eyebrow,
+.nav-label {
+  font-size: 12px;
+}
+.brand-tag,
+.workspace small,
+.sidebar footer,
+.sidebar footer small,
+.sidebar-note p,
+.sidebar-note a {
+  font-size: 12px;
+}
+.workspace,
+.sidebar-note strong {
+  font-size: 14px;
+}
+.topbar,
+.topbar a {
+  font-size: 14px;
+}
+.environment {
+  font-size: 12px;
+}
+.page-heading p {
+  font-size: 16px;
+}
+.primary,
+.secondary {
+  font-size: 14px;
+}
+.metric > div {
+  font-size: 14px;
+}
+.metric > small {
+  font-size: 12px;
+}
+.panel-title h2,
+h2 {
+  font-size: 18px;
+}
+.panel-title p {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.subtle-chip,
+.source-tag {
+  font-size: 12px;
+}
+.dataset-panel > p {
+  font-size: 14px;
+}
+.dataset-panel > a {
+  font-size: 14px;
+}
+dl > div {
+  font-size: 14px;
+}
+.chart-footer,
+.chart-footer small {
+  font-size: 12px;
+}
+table,
+.row-link,
+.numeric,
+.scenario {
+  font-size: 14px;
+}
+th {
+  font-size: 13px;
+}
+td small,
+.row-link small {
+  font-size: 12px;
+}
+.badge {
+  font-size: 13px;
+}
+.history > footer,
+.text-button {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.page-footer {
+  font-size: 12px;
+}
+.filters select {
+  font-size: 14px;
+  min-height: 38px;
+}
+.model-card > p,
+.model-card dl > div,
+.model-card .secondary {
+  font-size: 14px;
+}
+.policy-grid span {
+  font-size: 14px;
+}
+.policy-grid p,
+.info-box {
+  font-size: 13px;
+}
+.field-note {
+  font-size: 12px;
+}
+.form-grid label,
+label {
+  font-size: 14px;
+}
+select,
+input {
+  font-size: 16px;
+}
+.drawer-description {
+  font-size: 14px;
+}
+.drawer-meta code,
+.detail-metrics span {
+  font-size: 12px;
+}
+.gate-rule strong {
+  font-size: 14px;
+}
+.gate-rule p,
+.rule-value small {
+  font-size: 12px;
+}
+.fingerprints div,
+.fingerprints code {
+  font-size: 12px;
+}
+.download-actions a {
+  font-size: 14px;
+}
+.drawer h3 {
+  font-size: 16px;
+}
+.history .panel-title {
+  align-items: flex-start;
+}
+.history .panel-title p {
+  max-width: 450px;
+}
+.sidebar-note {
+  margin-bottom: 25px;
+}
+.sidebar nav button {
+  font-size: 14px;
+}
+.page-heading .eyebrow {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .sidebar nav button {
+    font-size: 13px;
+  }
+  .topbar {
+    font-size: 12px;
+  }
+  .topbar a {
+    font-size: 12px;
+  }
+  .eyebrow,
+  .page-heading .eyebrow {
+    font-size: 11px;
+  }
+  .metric > div {
+    font-size: 13px;
+  }
+  .metric > small {
+    font-size: 12px;
+  }
+  .primary,
+  .secondary {
+    font-size: 13px;
+  }
+  .panel-title h2 {
+    font-size: 16px;
+  }
+  .panel-title p {
+    font-size: 12px;
+  }
+  .subtle-chip {
+    font-size: 11px;
+  }
+  .page-footer {
+    font-size: 12px;
+  }
+  .policy-grid span {
+    font-size: 13px;
+  }
+  .form-grid label {
+    font-size: 14px;
+  }
+  .chart-footer {
+    font-size: 11px;
+  }
+  .history .panel-title {
+    flex-wrap: wrap;
+  }
+  .trend-panel .panel-title {
+    align-items: flex-start;
+  }
+}
